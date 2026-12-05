@@ -253,3 +253,59 @@ img{display:block;width:100%;height:100%;object-fit:cover}
  .reveal{opacity:1;transform:none}
  .photo-card:hover{transform:none}
 }
+
+/* HYBRID ART DIRECTION — African editorial with restrained cinematic moments */
+:root{
+  --navy:#091b35;
+  --blue:#285fbd;
+  --blue-light:#a9c9f5;
+  --ink:#202a38;
+  --paper:#f7f6f2;
+  --white:#fff;
+  --muted:#697384;
+  --line:rgba(32,42,56,.15);
+}
+body{background:var(--paper);color:var(--ink)}
+.site-header{background:rgba(9,27,53,.97);box-shadow:0 7px 26px rgba(9,27,53,.1)}
+.main-nav>a{letter-spacing:1px}
+.nav-cta{background:var(--blue-light);border-color:var(--blue-light);color:var(--navy)!important}
+.nav-cta span{color:var(--navy)}
+.nav-cta:hover{background:#fff;border-color:#fff}
+.hero{background:var(--paper)}
+.hero:before{border-color:rgba(40,95,189,.12);box-shadow:0 0 0 55px rgba(40,95,189,.025),0 0 0 110px rgba(40,95,189,.018)}
+.hero-image{box-shadow:0 24px 58px rgba(9,27,53,.13)}
+.hero-image-detail{border-color:var(--paper)}
+.hero-image-label{background:var(--navy)}
+.marquee{background:#e9edf2;color:var(--navy)}
+.marquee i{color:var(--blue)}
+.gallery-section{background:var(--paper)}
+.photo-open{background:#e8e7e2;box-shadow:0 10px 28px rgba(9,27,53,.075);border-radius:0}
+.photo-card:hover{filter:drop-shadow(0 12px 14px rgba(9,27,53,.09))}
+.photo-open img{filter:saturate(.97)}
+.image-number{background:rgba(247,246,242,.96)}
+.image-open{background:var(--blue)}
+.gallery-end{border-color:var(--line)}
+.statement-band{background:linear-gradient(112deg,#08172c 0%,#102d52 58%,#1d477b 100%)}
+.statement-band:after{content:"";position:absolute;width:380px;height:380px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-130px;bottom:-280px;box-shadow:0 0 0 38px rgba(255,255,255,.025),0 0 0 76px rgba(255,255,255,.018);pointer-events:none}
+.about-section{background:#eeece6}
+.about-photo{background:#e5e2da}
+.about-photo img{box-shadow:none}
+.photo-caption{background:var(--navy)}
+.services-section{background:#fff}
+.service-list article:hover{background:#f4f6f8}
+.service-list article>span,.service-list b{color:var(--blue)}
+.booking-section{background:#091b35}
+.booking-section:before{border-color:rgba(255,255,255,.12)}
+.submit-button{background:var(--blue-light);color:var(--navy)}
+.submit-button span{color:var(--navy)}
+.submit-button:hover{background:#fff}
+.contact-section{background:#e9edf2}
+.site-footer{background:#061326}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue-light);outline-offset:4px}
+.photo-open:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+@media(max-width:680px){
+  .main-nav{background:var(--navy)}
+  .hero{background:var(--paper)}
+  .about-photo{background:#e5e2da}
+  .photo-card:hover{filter:none}
+}
