@@ -28,7 +28,13 @@ if(bookingForm){
   });
 }
 
-const galleryImages=[...document.querySelectorAll(".photo-open")];
+
+const collectionGrid=document.querySelector("#collection-photo-grid");
+if(collectionGrid){
+  const collectionFiles=["471308990_637576301932344_2126745243047520496_n.jpg","471425883_637051451984829_5883520850650698933_n.jpg","471589745_637568101933164_6524929683144109706_n.jpg","471692687_637568351933139_918331466039077042_n.jpg","471750770_637585321931442_6968310246634869096_n.jpg","471781432_637568095266498_7451588384375634728_n.jpg","471984671_637568255266482_2558833969508549574_n.jpg","472106640_642642304759077_7989565307254708913_n.jpg","472181370_641879794835328_1389156106870825808_n.jpg","472252474_641880121501962_6239816957336488626_n.jpg","472331836_641880128168628_9195835983872782730_n.jpg","picture.jpg","picture2.jpg"];
+  collectionGrid.innerHTML=collectionFiles.map((file,index)=>'<figure class="collection-photo-card"><button class="photo-open" type="button" data-index="'+index+'" aria-label="Open photograph '+(index+1)+'"><img src="'+file+'" alt="Selected photograph '+(index+1)+' by Lovey" loading="lazy"><span>'+String(index+1).padStart(2,"0")+'</span></button><figcaption>LOVEY / FRAME '+String(index+1).padStart(2,"0")+'</figcaption></figure>').join("");
+}
+\nconst galleryImages=[...document.querySelectorAll(".photo-open")];
 const lightbox=document.querySelector("#lightbox");
 const lightboxImage=document.querySelector(".lightbox-image");
 const lightboxCount=document.querySelector(".lightbox-count");
