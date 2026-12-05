@@ -34,45 +34,47 @@ const lightboxImage=document.querySelector(".lightbox-image");
 const lightboxCount=document.querySelector(".lightbox-count");
 let activeImage=0;
 let previousFocus=null;
-function showImage(index){
-  activeImage=(index+galleryImages.length)%galleryImages.length;
-  const button=galleryImages[activeImage];
-  const image=button.querySelector("img");
-  lightboxImage.src=image.src;
-  lightboxImage.alt=image.alt;
-  lightboxCount.textContent=String(activeImage+1).padStart(2,"0")+" / "+String(galleryImages.length).padStart(2,"0");
-}
-function openLightbox(index){
-  previousFocus=document.activeElement;
-  showImage(index);
-  lightbox.classList.add("is-open");
-  lightbox.setAttribute("aria-hidden","false");
-  document.body.style.overflow="hidden";
-  lightbox.querySelector(".lightbox-close").focus();
-}
-function closeLightbox(){
-  lightbox.classList.remove("is-open");
-  lightbox.setAttribute("aria-hidden","true");
-  document.body.style.overflow="";
-  if(previousFocus)previousFocus.focus();
-}
-galleryImages.forEach(button=>button.addEventListener("click",()=>openLightbox(Number(button.dataset.index))));
-lightbox.querySelector(".lightbox-close").addEventListener("click",closeLightbox);
-lightbox.querySelector(".lightbox-prev").addEventListener("click",()=>showImage(activeImage-1));
-lightbox.querySelector(".lightbox-next").addEventListener("click",()=>showImage(activeImage+1));
-lightbox.addEventListener("click",event=>{if(event.target===lightbox)closeLightbox();});
-document.addEventListener("keydown",event=>{
-  if(!lightbox.classList.contains("is-open"))return;
-  if(event.key==="Escape")closeLightbox();
-  if(event.key==="ArrowLeft")showImage(activeImage-1);
-  if(event.key==="ArrowRight")showImage(activeImage+1);
-  if(event.key==="Tab"){
-    const controls=[...lightbox.querySelectorAll("button")];
-    const first=controls[0],last=controls[controls.length-1];
-    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
-    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+if(lightbox&&lightboxImage&&lightboxCount&&galleryImages.length){
+  function showImage(index){
+    activeImage=(index+galleryImages.length)%galleryImages.length;
+    const button=galleryImages[activeImage];
+    const image=button.querySelector("img");
+    lightboxImage.src=image.currentSrc||image.src;
+    lightboxImage.alt=image.alt;
+    lightboxCount.textContent=String(activeImage+1).padStart(2,"0")+" / "+String(galleryImages.length).padStart(2,"0");
   }
-});
+  function openLightbox(index){
+    previousFocus=document.activeElement;
+    showImage(index);
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden","false");
+    document.body.style.overflow="hidden";
+    lightbox.querySelector(".lightbox-close").focus();
+  }
+  function closeLightbox(){
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden","true");
+    document.body.style.overflow="";
+    if(previousFocus)previousFocus.focus();
+  }
+  galleryImages.forEach(button=>button.addEventListener("click",()=>openLightbox(Number(button.dataset.index))));
+  lightbox.querySelector(".lightbox-close").addEventListener("click",closeLightbox);
+  lightbox.querySelector(".lightbox-prev").addEventListener("click",()=>showImage(activeImage-1));
+  lightbox.querySelector(".lightbox-next").addEventListener("click",()=>showImage(activeImage+1));
+  lightbox.addEventListener("click",event=>{if(event.target===lightbox)closeLightbox();});
+  document.addEventListener("keydown",event=>{
+    if(!lightbox.classList.contains("is-open"))return;
+    if(event.key==="Escape")closeLightbox();
+    if(event.key==="ArrowLeft")showImage(activeImage-1);
+    if(event.key==="ArrowRight")showImage(activeImage+1);
+    if(event.key==="Tab"){
+      const controls=[...lightbox.querySelectorAll("button")];
+      const first=controls[0],last=controls[controls.length-1];
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+    }
+  });
+}
 
 // Reveal editorial sections as the visitor moves through the page.
 const revealTargets=document.querySelectorAll(".hero-copy,.hero-image-wrap,.section-heading,.gallery-intro,.photo-card,.gallery-end,.statement-band,.about-photo,.about-copy,.service-list article,.booking-inner,.contact-layout");
