@@ -66,6 +66,12 @@ document.addEventListener("keydown",event=>{
   if(event.key==="Escape")closeLightbox();
   if(event.key==="ArrowLeft")showImage(activeImage-1);
   if(event.key==="ArrowRight")showImage(activeImage+1);
+  if(event.key==="Tab"){
+    const controls=[...lightbox.querySelectorAll("button")];
+    const first=controls[0],last=controls[controls.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
 });
 
 // Reveal editorial sections as the visitor moves through the page.
