@@ -309,3 +309,203 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .about-photo{background:#e5e2da}
   .photo-card:hover{filter:none}
 }
+
+
+/* LOVEY SIGNATURE DIRECTION — image-first, bold, personal */
+:root{
+  --navy:#071321;
+  --blue:#2459d3;
+  --blue-light:#a9c5ff;
+  --ink:#111923;
+  --paper:#f3f0e9;
+  --white:#fffdf8;
+  --muted:#7b8088;
+  --line:rgba(17,25,35,.17);
+}
+body{background:var(--paper);color:var(--ink)}
+.site-header{
+  height:76px;padding:0 5.5%;background:rgba(7,19,33,.97);
+  border-bottom:1px solid rgba(255,255,255,.12);box-shadow:none
+}
+.brand{font-size:28px;letter-spacing:-2px}
+.brand small{font-size:7px;letter-spacing:2.8px}
+.main-nav{gap:27px}
+.main-nav>a{font-size:9px;letter-spacing:1.25px}
+.nav-cta{background:var(--blue);border-color:var(--blue);color:#fff!important;padding:12px 17px}
+.nav-cta span{color:#fff}
+.nav-cta:hover{background:#fff;border-color:#fff;color:var(--navy)!important}
+.nav-cta:hover span{color:var(--blue)}
+/* A darker opening frame makes the photography lead the experience */
+.hero{
+  min-height:690px;padding:76px 7% 55px;gap:4%;
+  background:#071321;color:#fff
+}
+.hero:before{
+  width:600px;height:600px;right:-280px;top:-310px;
+  border-color:rgba(169,197,255,.16);
+  box-shadow:0 0 0 65px rgba(169,197,255,.035),0 0 0 130px rgba(169,197,255,.02)
+}
+.hero .eyebrow{color:var(--blue-light)}
+.live-dot{background:#a9c5ff;box-shadow:0 0 0 4px rgba(169,197,255,.15)}
+.hero h1{font-size:clamp(72px,9.2vw,132px);line-height:.86;letter-spacing:-.095em}
+.hero h1 em{color:var(--blue-light)}
+.period{color:#fff}
+.hero-bottomline p{color:#c1cbd8;max-width:300px}
+.round-link{border-color:rgba(255,255,255,.55);color:#fff}
+.round-link:hover{background:var(--blue);border-color:var(--blue)}
+.hero-index{color:#8e9bac;margin-top:62px}
+.hero-index span:last-child{color:var(--blue-light)}
+.hero-image-wrap{min-height:550px;max-width:590px}
+.hero-image{background:#172638;box-shadow:0 25px 65px rgba(0,0,0,.3)}
+.hero-image-main{inset:0 5% 8% 13%}
+.hero-image-detail{width:36%;height:37%;border:7px solid #071321}
+.hero-image-label{background:var(--blue);left:0;bottom:14%;box-shadow:none}
+.hero-image-label span{color:#dbe6ff}
+.hero-side-note{color:#a9b4c3;right:-12px}
+.hero-art .hero-mark{color:rgba(255,255,255,.04)}
+/* The portfolio becomes a quiet gallery wall */
+.gallery-section{background:var(--paper)}
+.section-pad{padding:118px 7%}
+.section-heading h2{font-size:clamp(64px,8vw,108px);letter-spacing:-.09em}
+.section-heading h2 em,.about-copy h2 em,.contact-layout h2 em{color:var(--blue)}
+.eyebrow{letter-spacing:2.2px}
+.gallery-intro{margin:48px 0 38px;border-color:rgba(17,25,35,.22)}
+.gallery-intro span{color:#59616c}
+.gallery-intro p{font-size:17px;color:var(--ink)}
+.photo-grid{gap:74px 24px}
+.photo-open{background:#ddd8ce;box-shadow:none}
+.photo-open img{filter:saturate(.88) contrast(1.02);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}
+.photo-card:hover .photo-open img{filter:saturate(1.04) contrast(1.02)}
+.photo-card:hover{filter:none}
+.image-number{top:15px;left:15px;background:var(--blue);color:#fff;font-size:9px}
+.image-open{background:#071321;letter-spacing:1.5px}
+.photo-card figcaption{color:#626b78;letter-spacing:1.35px}
+.card-a .photo-open{height:560px}
+.card-b .photo-open{height:420px}
+.card-c .photo-open{height:450px}
+.card-d .photo-open{height:510px}
+.card-e .photo-open{height:430px}
+.card-f .photo-open{height:520px}
+.card-g .photo-open{height:470px}
+.card-h .photo-open{height:460px}
+.card-i .photo-open{height:540px}
+.card-j .photo-open{height:420px}
+.card-k .photo-open{height:450px}
+.card-l .photo-open{height:490px}
+.card-m .photo-open{height:520px}
+.gallery-end{border-color:rgba(17,25,35,.22);margin-top:92px}
+.gallery-end p{font-size:29px}
+.gallery-end>a{color:var(--blue);border-color:var(--blue)}
+/* Signature line: saturated blue, not a generic dark gradient */
+.statement-band{
+  background:var(--blue);padding:72px 7%;
+  grid-template-columns:.8fr 2.4fr .8fr
+}
+.statement-band>span{color:#dce6ff}
+.statement-band p{font-size:clamp(25px,3.4vw,43px)}
+.statement-band p em{color:#fff;font-style:italic}
+.statement-band:after{border-color:rgba(255,255,255,.2)}
+/* Personal story has a warm, tactile background */
+.about-section{background:#e9e4da}
+.about-photo{background:#ded7ca;min-height:700px}
+.about-photo img{inset:50px 40px 50px 7%;width:calc(93% - 40px);height:calc(100% - 100px);box-shadow:14px 14px 0 var(--blue)}
+.photo-caption{background:#071321;letter-spacing:1.6px}
+.about-copy{padding:90px 11% 90px 8%}
+.about-copy h2{font-size:clamp(58px,6.5vw,88px)}
+.about-lead{font-size:22px;color:#172333}
+.about-copy>p:not(.eyebrow):not(.about-lead){color:#5e6570}
+.text-link{color:var(--blue);border-color:var(--blue)}
+/* Services as a clean typographic index */
+.services-section{background:#fffdf8}
+.services-section .section-heading h2{font-size:clamp(62px,7.8vw,102px)}
+.service-list{margin-top:62px;border-top:2px solid var(--ink)}
+.service-list article{grid-template-columns:62px 1fr 1.1fr 34px;padding:29px 12px;border-color:rgba(17,25,35,.18)}
+.service-list article>span{color:var(--blue);font-size:11px}
+.service-list h3{font-size:clamp(21px,2.4vw,29px)}
+.service-list p{font-size:12px;color:#707782}
+.service-list b{color:var(--blue);font-size:18px}
+.service-list article:hover{background:#f1f3f8;padding-left:20px}
+.service-note a{color:var(--blue)}
+/* Booking is a focused, high-contrast conversation space */
+.booking-section{background:#071321;padding:118px 7%}
+.booking-section:before{width:620px;height:620px;border-color:rgba(169,197,255,.13);box-shadow:0 0 0 65px rgba(169,197,255,.025),0 0 0 130px rgba(169,197,255,.018)}
+.booking-inner .eyebrow{color:var(--blue-light)}
+.booking-inner h2{font-size:clamp(68px,8vw,108px)}
+.booking-inner h2 em{color:var(--blue-light)}
+.booking-intro{color:#c4ccd7;font-size:14px}
+#booking-form label{color:#e1e7f0}
+#booking-form input,#booking-form select,#booking-form textarea{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.045)}
+.submit-button{background:var(--blue);color:#fff;padding:17px 22px}
+.submit-button span{color:#fff}
+.submit-button:hover{background:#fff;color:var(--navy)}
+.submit-button:hover span{color:var(--blue)}
+/* Contact and footer close with a memorable brand signature */
+.contact-section{background:#e9e4da}
+.contact-layout h2{font-size:clamp(62px,7.6vw,100px)}
+.contact-details small{color:#6d7480}
+.contact-details>a,.contact-details>div{font-size:17px}
+.contact-details a:hover{color:var(--blue)}
+.site-footer{background:#050d17;padding:34px 7%}
+.site-footer .brand{font-size:25px}
+.site-footer p,.site-footer>span{color:#aab4c2}
+.site-footer>a:not(.brand):hover{color:var(--blue-light)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.photo-open:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+@media(max-width:900px){
+ .hero{padding-left:6%;padding-right:6%;min-height:620px}
+ .hero h1{font-size:clamp(64px,9vw,94px)}
+ .hero-image-wrap{min-height:480px}
+ .section-pad{padding:94px 6%}
+ .card-a .photo-open,.card-d .photo-open,.card-i .photo-open{height:440px}
+ .card-b .photo-open,.card-j .photo-open{height:350px}
+ .card-c .photo-open,.card-k .photo-open{height:370px}
+ .card-e .photo-open,.card-f .photo-open,.card-g .photo-open,.card-h .photo-open,.card-l .photo-open,.card-m .photo-open{height:400px}
+}
+@media(max-width:680px){
+ body{padding-top:70px}
+ .site-header{height:70px;padding:0 6%}
+ .brand{font-size:24px}
+ .main-nav{background:#071321}
+ .hero{padding:54px 6% 42px;gap:30px;background:#071321}
+ .hero h1{font-size:clamp(64px,15vw,91px)}
+ .hero-index{margin-top:36px}
+ .hero-image-wrap{min-height:390px;width:94%;margin-right:2%}
+ .hero-image-main{inset:0 7% 8% 8%}
+ .hero-image-detail{border-width:6px}
+ .hero-image-label{bottom:12%}
+ .hero-side-note{right:-9px}
+ .section-pad{padding:76px 6%}
+ .section-heading h2{font-size:clamp(58px,13vw,80px)}
+ .gallery-intro{margin:35px 0 26px}
+ .photo-grid{gap:36px 12px}
+ .photo-card .photo-open{height:auto!important;aspect-ratio:3/4}
+ .card-a,.card-d,.card-g,.card-i,.card-m{grid-column:span 2!important}
+ .card-a .photo-open,.card-d .photo-open,.card-g .photo-open,.card-i .photo-open,.card-m .photo-open{aspect-ratio:16/11}
+ .photo-card figcaption{font-size:6px}
+ .image-open{opacity:1;transform:none;font-size:7px}
+ .gallery-end{margin-top:58px}
+ .statement-band{padding:48px 6%;display:block}
+ .statement-band p{text-align:left;margin:18px 0;font-size:27px}
+ .about-section{grid-template-columns:1fr;background:#e9e4da}
+ .about-photo{min-height:410px;padding:18px 18px 18px 0}
+ .about-photo img{inset:18px 18px 18px 0;width:calc(100% - 18px);height:calc(100% - 36px);box-shadow:9px 9px 0 var(--blue)}
+ .photo-caption{left:15px;bottom:35px}
+ .about-copy{padding:54px 7% 64px}
+ .about-copy h2{font-size:clamp(54px,12vw,74px)}
+ .services-section .section-heading h2{font-size:clamp(58px,13vw,80px)}
+ .service-list{margin-top:35px}
+ .service-list article{grid-template-columns:28px 1fr 22px;gap:10px;padding:19px 0}
+ .service-list h3{font-size:18px}
+ .service-list p{grid-column:2;grid-row:2;font-size:10px}
+ .service-list b{grid-column:3;grid-row:1}
+ .booking-section{padding:78px 6%}
+ .booking-inner h2{font-size:clamp(60px,14vw,84px)}
+ .contact-section{background:#e9e4da}
+ .contact-layout{display:block}
+ .contact-layout h2{font-size:clamp(55px,12vw,76px);margin-bottom:32px}
+ .site-footer{padding:26px 6%}
+}
+@media(prefers-reduced-motion:reduce){
+ .photo-card:hover{transform:none}
+ .photo-open img{transition:none}
+}
